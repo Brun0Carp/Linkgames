@@ -451,6 +451,13 @@ button:active:not(:disabled){scale:.96}
 .mgsp{position:fixed;pointer-events:none;z-index:41;font-size:18px;animation:mgsp .8s ease-out forwards}
 @keyframes mgsp{from{opacity:1;translate:0 0;scale:.6}to{opacity:0;translate:var(--dx) var(--dy);scale:1.2}}
 @media (prefers-reduced-motion:reduce){.stars span{scale:1;opacity:1}.stars span.pop{animation:none}#mg .mgmed{animation:none}}
+/*C86*/
+#vit{position:absolute;inset:0;z-index:9;background:var(--bg)}#vitc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#vit .vitp{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--gline);border-radius:18px;box-shadow:var(--sh2);padding:12px 14px}
+#vit .vith{display:flex;align-items:center;gap:10px}#vit .vith>div{flex:1;text-align:center}#vit .vith b{display:block;font-size:18px}#vit .vith span{font-size:12px;opacity:.7}
+#vit .vitb{width:46px;height:46px;padding:0;font-size:18px;border-radius:14px}#vit #vitd{font-size:14px;line-height:1.4;margin:8px 0 10px}#vit .vitx{width:100%}
+#vit .vith2{position:absolute;top:max(12px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:13px;opacity:.7;margin:0}
+.vitm{grid-column:1/-1;width:100%;margin:8px 0 0;font-weight:700}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="ghi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
@@ -672,18 +679,18 @@ function mTray(g){const w=M(0xe9edf0,{roughness:.9,map:TX.noise,envMapIntensity:
  return g}
 function lidTo(open,cb){if(!lid)return cb&&cb();const a0=lid.rotation.x,a1=open?-1.69:0,t0=performance.now();
  const f=()=>{const q=Math.min(1,(performance.now()-t0)/650),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;lid.rotation.x=a0+(a1-a0)*e;if(q<1)return requestAnimationFrame(f);cb&&cb()};f()}
-function mBaseD(){const g=G(),pl=M(0x2a2f36,{roughness:.7,map:TX.noise}),dk=M(0x3d4550);
+function mBaseD_v85(){const g=G(),pl=M(0x2a2f36,{roughness:.7,map:TX.noise}),dk=M(0x3d4550);
  mesh(cyl(RD,RD,.7,48),pl,-8.1,PY,DZ,g).rotation.z=Math.PI/2;mesh(cyl(RD+.13,RD+.13,.1,48),pl,-7.8,PY,DZ,g).rotation.z=Math.PI/2;
  mesh(new THREE.TorusGeometry(RD+.02,.035,8,72),M(0xf28c1b),XR,PY,DZ,g).rotation.y=Math.PI/2;
  [ZA,ZBc].forEach(z=>{mesh(cyl(.38,.38,.35,20),pl,-8.6,PY,z,g).rotation.z=Math.PI/2;mesh(cyl(.45,.45,.1,6),dk,-8.75,PY,z,g).rotation.z=Math.PI/2});
  [[.5,.35],[.5,-.35],[-.5,0],[-.35,.6]].forEach(([y,z])=>mesh(cyl(RD*.13,RD*.13,.18,16),dk,-8.5,PY+y*RD,DZ+z*RD,g).rotation.z=Math.PI/2);
  [XR+.4,XE-.6].forEach(x=>mesh(box(.5,.45,RD*1.5),dk,x,.225,DZ,g));mesh(box(.6,.4,1.2),dk,-8.1,.2,DZ,g);
  mTray(g);return g}
-function mDome(){const g=G(),r=G(),m=M(0xffffff,{map:TX.dome,roughness:.5,side:THREE.DoubleSide});r.rotation.z=-Math.PI/2;g.add(r);
+function mDome_v85(){const g=G(),r=G(),m=M(0xffffff,{map:TX.dome,roughness:.5,side:THREE.DoubleSide});r.rotation.z=-Math.PI/2;g.add(r);
  const L=XE-XR;mesh(new THREE.CylinderGeometry(RD,RD,L,48,1,true),m,0,L/2,0,r);
  mesh(new THREE.SphereGeometry(RD,48,16,0,Math.PI*2,0,Math.PI/2),m,0,L,0,r);
  mesh(cyl(RD+.13,RD+.13,.14,48),M(0x23272d,{roughness:.6}),0,.07,0,r);mesh(cyl(.42,.42,.12,24),M(0x23272d),0,L+RD+.02,0,r);return g}
-function mRing(){const g=G(),mt=M(0xb8c0c8,{map:TX.metal,metalness:.85,roughness:.3});
+function mRing_v85(){const g=G(),mt=M(0xb8c0c8,{map:TX.metal,metalness:.85,roughness:.3});
  mesh(new THREE.TorusGeometry(RD+.18,.08,10,72),mt,0,0,0,g).rotation.y=Math.PI/2;
  mesh(box(.22,.24,.5),M(0x3b4450),0,RD+.25,0,g);mesh(box(.12,.3,.12),M(0xf2b900),0,RD+.37,0,g);g.userData.mt=mt;return g}
 
@@ -1196,7 +1203,7 @@ function mSC(){const g=G(),gr=M(0x2fa84f,{roughness:.38}),gi=M(0x23853d,{roughne
  const bo=mesh(cyl(.034,.056,.26,14),bt,0,0,.32,g);bo.rotation.x=Math.PI/2;for(let i=0;i<5;i++){const r=mesh(new THREE.TorusGeometry(.052-i*.0045,.007,6,16),bt,0,0,.22+i*.045,g)}
  return g}
 /* power meter óptico (modelo genérico): goma naranja con esquineros, frente gris, display LCD y 6 botones; adaptador SC con anillo moleteado en la punta */
-function mOPM(o=R){const g=G(),c=document.createElement('canvas');c.width=256;c.height=200;o.opmG=c.getContext('2d');o.opmT=new THREE.CanvasTexture(c);
+function mOPM0(o=R){const g=G(),c=document.createElement('canvas');c.width=256;c.height=200;o.opmG=c.getContext('2d');o.opmT=new THREE.CanvasTexture(c);
  o.st=o.st||{on:false,lam:1310,back:false,led:false,ref:null,db:false,last:null,lastTxt:'--'};
  const or=M(0xf0782e,{roughness:.78,map:TX.noise}),gy=M(0x4a5058,{roughness:.6}),dk=M(0x2a2f35,{roughness:.6}),sv=M(0xc9ccd0,{metalness:.85,roughness:.3});
  mesh(ext(rrect(1.62,.98,.2),.26),or,0,.01,0,g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(box(.26,.08,.2),or,a*.68,.3,b*.39,g));
@@ -1219,7 +1226,7 @@ function opmScreen(txt,sub,o=R){const g=o.opmG;if(!g)return;const w=256,h=200,s=
  else if(!isNaN(v)){let x=v,u='dBm';if(s.db&&s.ref!=null){x=v-s.ref;u='dB'}g.font='bold 62px monospace';g.fillText(x.toFixed(2),246,140);g.font='bold 22px monospace';g.fillText(u,246,178)}
  else{g.font='bold 58px monospace';g.fillText('----',246,140);g.font='bold 22px monospace';g.fillText('dBm',246,178)}
  g.textAlign='left';g.font='16px monospace';if(s.ref!=null)g.fillText('REF '+s.ref.toFixed(2),12,64);if(s.led)g.fillText('LED',12,186);if(s.db)g.fillText('REL',60,186);o.opmT.needsUpdate=true}
-function mRoseta(){const g=G(),w=M(0xdedbd4,{roughness:.75,map:TX.noise,envMapIntensity:.3}),w2=M(0xc9c5bd,{roughness:.8,envMapIntensity:.25}),gr=M(0x2fa84f,{roughness:.45}),dk=M(0x1d2024,{roughness:.9}),ho=M(0x8a857c,{roughness:1});
+function mRoseta0(){const g=G(),w=M(0xdedbd4,{roughness:.75,map:TX.noise,envMapIntensity:.3}),w2=M(0xc9c5bd,{roughness:.8,envMapIntensity:.25}),gr=M(0x2fa84f,{roughness:.45}),dk=M(0x1d2024,{roughness:.9}),ho=M(0x8a857c,{roughness:1});
  PARENT=g;
  /* base con el agujero redondo del centro: por ahí se ve la pared */
  {const s=rrect(3.4,3.4,.26),h=new THREE.Path();h.absarc(0,.1,.5,0,Math.PI*2,true);s.holes.push(h);mesh(ext(s,FL),w,RX,0,RZ)}
@@ -1675,7 +1682,7 @@ const ribTex=()=>ctex(128,128,(g,w,h)=>{g.fillStyle='#141619';g.fillRect(0,0,w,h
 const lab=(t,bg,fg,fs=30,w=128,h=64)=>label(t,bg,fg,w,h,fs);
 function plate(tex,w,d,x,y,z,p){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(0xffffff,{map:tex,roughness:.6}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);(p||PARENT||scene).add(m);return m}
 /* valija naranja con espuma: fusionadora al centro, peladora a la izquierda, cajita del cleaver a la derecha */
-function mCase(){const g=G(),o=M(0xf26b21,{roughness:.55,map:TX.noise}),fo=M(0xffffff,{roughness:1,map:foamTex()});PARENT=g;
+function mCase0(){const g=G(),o=M(0xf26b21,{roughness:.55,map:TX.noise}),fo=M(0xffffff,{roughness:1,map:foamTex()});PARENT=g;
  mesh(ext(rrect(CSW,CSD,.32),.12),o,0,0,0);{const s=rrect(CSW,CSD,.32);s.holes.push(rrect(CSW-.16,CSD-.16,.26));mesh(ext(s,CSH),o,0,0,0)}
  {const s=rrect(CSW-.16,CSD-.16,.26);[[-1.95,.8],[-.1,2.6],[1.85,1.0]].forEach(([cx,w])=>{const h=new THREE.Path(),x0=cx-w/2,x1=cx+w/2;h.moveTo(x0,-1.36);h.lineTo(x1,-1.36);h.lineTo(x1,1.36);h.lineTo(x0,1.36);h.lineTo(x0,-1.36);s.holes.push(h)});mesh(ext(s,.4),fo,0,CSH-.42,0)}
  mesh(box(CSW-.2,.06,CSD-.2),fo,0,.07,0);
@@ -1687,7 +1694,7 @@ function mCase(){const g=G(),o=M(0xf26b21,{roughness:.55,map:TX.noise}),fo=M(0xf
  for(let i=0;i<8;i++)mesh(cyl(.06,.06,.4,10),o,-CSW/2+.6+i*.57,0,0).rotation.z=Math.PI/2;
  PARENT=null;g.position.set(CSX,0,CSZ);return g}
 /* fusionadora: cuerpo azul con esquineros de goma, carcasa negra, paravientos, mordazas, electrodos, horno atrás y pantalla adelante */
-function mSplicer(){const g=G(),bl=M(0x2442c4,{metalness:.55,roughness:.35}),bk=M(0x1d2024,{roughness:.6}),rb=M(0xffffff,{roughness:.95,map:ribTex()}),dk=M(0x0d0f11,{roughness:.8}),bu=M(0x3b5bdb,{roughness:.45}),el=M(0xd8dde2,{metalness:.85,roughness:.25});PARENT=g;
+function mSplicer0(){const g=G(),bl=M(0x2442c4,{metalness:.55,roughness:.35}),bk=M(0x1d2024,{roughness:.6}),rb=M(0xffffff,{roughness:.95,map:ribTex()}),dk=M(0x0d0f11,{roughness:.8}),bu=M(0x3b5bdb,{roughness:.45}),el=M(0xd8dde2,{metalness:.85,roughness:.25});PARENT=g;
  const W=2.4,D=2.6,u=g.userData;
  mesh(box(W,.22,D),rb,0,.11,0);mesh(box(W-.3,.85,D-.3),bl,0,.62,0);
  plate(lab('FUSIONADORA DE FIBRA ÓPTICA','#d9dde3','#1b1b1b',26,512,120),1.2,.28,0,.7,D/2-.149).rotation.x=0;
@@ -1716,13 +1723,13 @@ function mSplicer(){const g=G(),bl=M(0x2442c4,{metalness:.55,roughness:.35}),bk=
  {mesh(box(.34,.08,.66),bk,0,.24,D/2+.3);mesh(box(.5,.12,.12),bk,0,.24,D/2+.6);const m=G();m.position.set(0,.24,D/2+.62);g.add(m);mesh(box(1.5,.85,.09),bk,0,.42,.04,m);u.scr=ctex(256,160,()=>{});const sp=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.74),new THREE.MeshBasicMaterial({map:u.scr}));sp.position.set(0,.44,.09);m.add(sp);m.rotation.x=-.62;u.mon=m;screen(u.scr,'LISTO','idle')}
  PARENT=null;return g}
 /* peladora de 3 agujeros: dos mitades que se cruzan en el tornillo; mangos amarillos */
-function mStripper3(){const g=G(),ye=M(0xf6c400,{roughness:.32}),st=M(0x3a3d42,{metalness:.75,roughness:.45}),u=g.userData;u.h=[];
+function mStripper30(){const g=G(),ye=M(0xf6c400,{roughness:.32}),st=M(0x3a3d42,{metalness:.75,roughness:.45}),u=g.userData;u.h=[];
  [1,-1].forEach(k=>{const h=G();g.add(h);PARENT=h;mesh(box(.8,.035,.12),st,-.42,k*.02,k*.06);mesh(box(.5,.04,.17),st,.2,k*.02,-k*.03);
   const hd=mesh(box(1.2,.12,.17),ye,.92,k*.025,-k*.16);hd.rotation.y=k*.1;mesh(cyl(.085,.085,.12,12),ye,1.52,k*.025,-k*.22);u.h.push(h)});
  PARENT=g;mesh(cyl(.055,.055,.1,14),MET,0,.06,0);for(let i=0;i<4;i++)mesh(new THREE.TorusGeometry(.04,.01,6,12),M(0x1b1b1b),.26+i*.025,0,0).rotation.y=Math.PI/2;
  [[-.66,.03],[-.52,.022],[-.4,.015]].forEach(([x,r])=>mesh(cyl(r,r,.09,10),M(0x050505),x,0,0));PARENT=null;u.open=a=>{u.h[0].rotation.y=a;u.h[1].rotation.y=-a};u.open(.14);return g}
 /* cleaver: base negra, regla, cuchilla circular con carro dorado y tapa dorada con almohadilla */
-function mCleaver3(){const g=G(),bk=M(0x17191c,{roughness:.55}),go=M(0xc9a35a,{metalness:.6,roughness:.33}),u=g.userData;PARENT=g;
+function mCleaver30(){const g=G(),bk=M(0x17191c,{roughness:.55}),go=M(0xc9a35a,{metalness:.6,roughness:.33}),u=g.userData;PARENT=g;
  mesh(box(.8,.3,.8),bk,0,.15,0);mesh(box(.86,.1,.86),bk,0,.35,0);mesh(box(.36,.06,.16),bk,-.2,.43,.05);mesh(box(.36,.008,.012),M(0x000000),-.2,.462,.05);
  plate(lab('24 · 20 · 16 · 10 · 5','#17191c','#e6eaee',22,256,40),.36,.06,-.2,.461,-.05);mesh(box(.02,.01,.05),M(0xff4444),-.12,.462,-.01);
  u.disc=mesh(cyl(.12,.12,.02,24),MET,.12,.33,.32);u.disc.rotation.z=Math.PI/2;
@@ -2879,7 +2886,14 @@ function theoClose(){$('#theo').hidden=true;ptrReset()}
 function invClose(){$('#invp').hidden=true;ptrReset()}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;['#theo','#invp','#tipp'].forEach(k=>{const o=$(k);if(o&&!o.hidden)o.hidden=true});ptrReset()});
 /* ===== novedades: lo que se agregó en cada versión ===== */
-const VER=85,NEWS=[
+const VER=86,NEWS=[
+ {v:86,t:'Modelos 3D redibujados',items:[
+  ['🍾','Minidomo hecho de nuevo','Cúpula torneada con 16 nervios que siguen sobre la tapa, dos cinturones de refuerzo, buje hexagonal con argolla para colgar y placa de identificación. Abrazadera en V de acero con orejas, perno y palanca naranja.'],
+  ['🔩','Base con puertos de verdad','Bocas con tuerca hexagonal estriada y goma alrededor del cable, tapones ciegos rojos y negros, válvula de prueba de presión de bronce, borne de tierra y cunas con almohadilla de goma.'],
+  ['📐','Plástico moldeado','Fusionadoras, cleaver, OPM, peladora, valija y router tienen cantos redondeados de varias caras, como el plástico inyectado.'],
+  ['🧰','Más detalles en las herramientas','Fusionadora con rejillas, panel DC/USB con tapita de goma, argollas para la correa, tornillos en los esquineros, vidrio con reflejo en la pantalla y patas de goma. OPM con nervios de goma y ojal. Cleaver con almohadilla y resorte. Peladora con estrías. Valija con manija, esquineros y patas. Router con rejilla de ventilación arriba.'],
+  ['🏭','El taller alrededor','La mesa ahora tiene patas y travesaños, y alrededor hay piso, paredes, un panel perforado con herramientas colgadas y un cartel, un estante con carretes y una ventana con luz de día.'],
+  ['🔍','Vitrina 3D','Nuevo botón en el menú: mirá cada equipo de cerca en un pedestal, giralo con el dedo, acercá con pellizco y leé para qué sirve.']]},
  {v:85,t:'Modelos 3D más finos',items:[
   ['📐','Cantos redondeados','Todas las cajas del juego (fusionadora, cleaver, OPM, NAP, roseta, valija, camioneta y herramientas) tienen un canto redondeado chico que agarra la luz como el plástico inyectado de verdad.'],
   ['⭕','Curvas más finas','En calidad alta los cilindros (perillas, conectores, carretes, tubos) tienen más caras y se ven redondos de cerca.'],
@@ -3308,7 +3322,7 @@ function spAutoScr(t,st,a={}){const g=t.userData.g,w=256,h=160;if(st!=='idle'&&s
  g.fillStyle='#1d4f86';g.fillRect(134,22,116,104);tile(138,26,108,32,'#9fd0a9','Cortadora','Manual');tile(138,62,108,32,'#9fd0a9','','+ Cortadora');
  g.fillStyle='#e6c229';g.fillRect(14,32,12,20);g.fillStyle='#c63d3d';g.fillRect(14,68,12,20);
  g.fillStyle='#16385e';g.fillRect(0,134,w,26);['⌂','▶','?'].forEach((s,i)=>{g.strokeStyle='#8fb0c6';g.strokeRect(60+i*50,138,36,18);g.fillStyle='#e8eef3';g.font='12px sans-serif';g.textAlign='center';g.fillText(s,78+i*50,151);g.textAlign='left'});t.needsUpdate=true}
-function mSplicerAuto(){const g=G(),u=g.userData,cs=M(0x151617,{roughness:.95,map:TX.noise}),bd=M(0x2b2f34,{roughness:.55}),bk=M(0x101113,{roughness:.55}),tp=M(0x8d949b,{metalness:.5,roughness:.42}),
+function mSplicerAuto0(){const g=G(),u=g.userData,cs=M(0x151617,{roughness:.95,map:TX.noise}),bd=M(0x2b2f34,{roughness:.55}),bk=M(0x101113,{roughness:.55}),tp=M(0x8d949b,{metalness:.5,roughness:.42}),
  gy=M(0x5d636a,{roughness:.5}),dk=M(0x0b0c0d,{roughness:.8}),wh=M(0xeef1f3,{roughness:.4}),el=M(0xd8dde2,{metalness:.85,roughness:.25}),st=M(0x7d8287,{roughness:.9});PARENT=g;
  const W=2.4,D=2.6;Object.assign(u,{kind:'auto',auto:true,fh:[],btn:{}});
  /* funda de cuero con costuras y manija */
@@ -3398,7 +3412,7 @@ function autoHeat(done){$('#m2d').hidden=false;const S=BK.sp.userData,y=SPYF,z=B
 
 /* ---------- router ONT del cliente (modelo genérico): blanco, dos antenas, LAN amarillos, TEL, USB, Power, On/Off y PON verde abajo ---------- */
 const RTP=V(RX+3.9,0,RZ+5.1),RTW=2.6,RTD=1.8,RTH=.5;
-function mRouter(){const g=G(),u=g.userData,wh=M(0xf4f5f3,{roughness:.42}),wh2=M(0xe3e5e2,{roughness:.55}),gy=M(0xbfc3c6,{roughness:.6}),dk=M(0x1a1c1e,{roughness:.7}),ye=M(0xf2c400,{roughness:.5}),gr=M(0x2fa84f,{roughness:.45});PARENT=g;
+function mRouter0(){const g=G(),u=g.userData,wh=M(0xf4f5f3,{roughness:.42}),wh2=M(0xe3e5e2,{roughness:.55}),gy=M(0xbfc3c6,{roughness:.6}),dk=M(0x1a1c1e,{roughness:.7}),ye=M(0xf2c400,{roughness:.5}),gr=M(0x2fa84f,{roughness:.45});PARENT=g;
  mesh(ext(rrect(RTW,RTD,.2),.28),wh2,0,.06,0);mesh(ext(rrect(RTW+.05,RTD+.05,.22),.17),wh,0,.34,0);mesh(ext(rrect(RTW-.1,RTD-.1,.18),.012),wh2,0,.51,0);
  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(cyl(.07,.07,.07,10),gy,a*(RTW/2-.22),.035,b*(RTD/2-.22)));
  const zb=RTD/2+.004,vl=(t,x,y,w=.26)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,.075),new THREE.MeshBasicMaterial({map:label(t,'#e3e5e2','#555b60',160,46,26)}));m.position.set(x,y,zb+.002);g.add(m)};
@@ -5648,7 +5662,7 @@ MGX.startCirc=()=>{const pool=MGS.filter(m=>m.k!=='ot').map(m=>m.k);for(let i=po
    Todas las cajas del juego (herramientas, fusionadora, NAP, roseta, valija, camioneta…) se arman con un canto
    redondeado chico que agarra la luz como el plástico inyectado de verdad, y los cilindros tienen más caras en calidad alta.
    Las texturas (etiquetas, pantallas) se reacomodan para que no se deformen. En calidad baja queda todo como antes. */
-function RNDBOX(w,h,d){const mn=Math.min(w,h,d);if(Q==='baja'||!(mn>=.03)||Math.max(w,h,d)>14)return new THREE.BoxGeometry(w,h,d);
+function RNDBOX_v85(w,h,d){const mn=Math.min(w,h,d);if(Q==='baja'||!(mn>=.03)||Math.max(w,h,d)>14)return new THREE.BoxGeometry(w,h,d);
  const r=Math.min(.035,mn*.16),g=new THREE.BoxGeometry(w,h,d,3,3,3),P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,E=[w/2,h/2,d/2],
   LU=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]],per=P.count/6,p=[0,0,0],q=[0,0,0];
  const ax=(v,e)=>{const a=Math.abs(v);return a>e*.99?Math.sign(v)*e:a>1e-7?Math.sign(v)*(e-r):0};
@@ -5663,6 +5677,193 @@ function CYLSEG(s){return Q==='alta'?Math.min(72,Math.round((s||20)*1.6)):(s||20
 {const f=guardEnv;guardEnv=function(on){const r=f.apply(this,arguments);try{const n=!!(on&&GUARD&&GUARD.env&&GUARD.env.night);if(n){if(!G81.envN)G81.envN=scene.environment;scene.environment=null;G81.fill.visible=G81.rim.visible=false;ren.toneMappingExposure=.95;G81.night=true}
  else if(G81.night){scene.environment=G81.envN||scene.environment;G81.night=false;G81.light()}
  scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}catch(e){}return r}}
+
+/*C86*/
+/* ===== V86: modelos redibujados =====
+   Canto redondeado con varias caras (molde de plástico de verdad) y radio por modelo; domo, abrazadera y base de la botella
+   hechos de nuevo; detalles agregados a fusionadoras, cleaver, peladora, OPM, valija, router y roseta. */
+var RBK=1,RBM=1;
+function RBscope(k,m,f){const a=RBK,b=RBM;RBK=k;RBM=m;try{return f()}finally{RBK=a;RBM=b}}
+function RNDBOX(w,h,d){const mn=Math.min(w,h,d);if(Q==='baja'||!(mn>=.03)||Math.max(w,h,d)>14)return new THREE.BoxGeometry(w,h,d);
+ const K0=RBK||1,MU=RBM||1,k=Q==='alta'?K0:Math.min(K0,2),n=2*k+1,r=Math.min(.035*MU,mn*(MU>1?.3:.16)),g=new THREE.BoxGeometry(w,h,d,n,n,n),P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,E=[w/2,h/2,d/2],
+  LU=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]],per=P.count/6,p=[0,0,0],q=[0,0,0];
+ const cm=(j,e)=>j<=k?-(e-r)-r*Math.sin((k-j)/k*Math.PI/2):j>=n-k?(e-r)+r*Math.sin((j-(n-k))/k*Math.PI/2):0,
+  ax=(v,e)=>{const j=Math.round((v+e)/(2*e)*n);return j>k&&j<n-k?(v/e)*(e-r):cm(j,e)};
+ for(let i=0;i<P.count;i++){p[0]=ax(P.getX(i),E[0]);p[1]=ax(P.getY(i),E[1]);p[2]=ax(P.getZ(i),E[2]);
+  for(let a=0;a<3;a++){const lim=E[a]-r;q[a]=Math.max(-lim,Math.min(lim,p[a]))}let nx=p[0]-q[0],ny=p[1]-q[1],nz=p[2]-q[2];const L=Math.hypot(nx,ny,nz);
+  if(L>1e-7){nx/=L;ny/=L;nz/=L;P.setXYZ(i,q[0]+nx*r,q[1]+ny*r,q[2]+nz*r);N.setXYZ(i,nx,ny,nz)}else P.setXYZ(i,p[0],p[1],p[2]);
+  const f=Math.min(5,Math.floor(i/per)),[lu,lv]=LU[f],m=(t,Lx)=>{const j=Math.round(t*n);return j>k&&j<n-k?t:(cm(j,Lx/2)+Lx/2)/Lx};U.setXY(i,m(U.getX(i),lu),m(U.getY(i),lv))}
+ P.needsUpdate=N.needsUpdate=U.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();return g}
+/* texturas nuevas */
+var TX86C=null;
+function T86(){if(TX86C)return TX86C;const TX86={};
+TX86.plast=ctex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=225+rnd()*30|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(rnd()*w,rnd()*h,1.2,1.2)}},4,4);
+TX86.domeLab=ctex(220,512,(g,w,h)=>{g.fillStyle='#2b2f35';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.rotate(-Math.PI/2);g.fillStyle='#3a4048';g.fillRect(-240,-92,480,184);g.strokeStyle='#8d96a0';g.lineWidth=3;g.strokeRect(-232,-84,464,168);
+ g.fillStyle='#d9dee3';g.textAlign='center';g.font='bold 40px sans-serif';g.fillText('MINIDOMO FO',0,-30);g.font='26px sans-serif';g.fillText('HASTA 48 FIBRAS · IP68',0,12);g.font='20px sans-serif';g.fillStyle='#aab3bc';g.fillText('⚠ NO MIRAR LA FIBRA · LÁSER',0,52);g.restore()});
+TX86.vent=ctex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#222';for(let y=8;y<h;y+=16)g.fillRect(10,y,w-20,7)});
+TX86C=TX86;return TX86}
+/* ---------- botella: domo ---------- */
+function mDome(){const g=G(),r=G(),R=RD,L=XE-XR,mt=M(0x2a2e34,{roughness:.48,map:T86().plast,side:THREE.DoubleSide}),dk=M(0x1c1f23,{roughness:.6}),V2=(x,y)=>new THREE.Vector2(x,y);
+ r.rotation.z=-Math.PI/2;g.add(r);g.userData.mt=mt;
+ const P=[V2(R-.03,0),V2(R+.13,0),V2(R+.13,.15),V2(R+.07,.17),V2(R+.07,.25),V2(R+.11,.27),V2(R+.11,.36),V2(R+.012,.4),V2(R,.44),V2(R,L)];
+ for(let i=1;i<=18;i++){const a=i/18*Math.PI/2;P.push(V2(Math.max(.001,R*Math.cos(a)),L+R*.9*Math.sin(a)))}
+ mesh(new THREE.LatheGeometry(P,Q==='baja'?40:72),mt,0,0,0,r);
+ /* nervios longitudinales y su continuación sobre la tapa */
+ const NR=16,rib=M(0x30353c,{roughness:.42,map:T86().plast});
+ for(let i=0;i<NR;i++){const a=(i+.5)/NR*Math.PI*2,c=Math.cos(a),s=Math.sin(a),b=mesh(box(.06,L-.62,.07),rib,c*(R+.025),(L+.5)/2,s*(R+.025),r);b.rotation.y=-a;
+  if(i%2===0){const t=mesh(new THREE.TorusGeometry(R+.005,.03,6,28,Math.PI/2*.86),rib,0,L,0,r);t.scale.y=.9;t.rotation.y=-a}}
+ /* dos cinturones de refuerzo */
+ [L*.36,L*.72].forEach(y=>mesh(new THREE.TorusGeometry(R+.03,.035,8,96),rib,0,y,0,r).rotation.x=Math.PI/2);
+ /* tapa: buje hexagonal y argolla para colgar */
+ mesh(cyl(.38,.42,.12,6),dk,0,L+R*.9-.01,0,r);mesh(cyl(.2,.2,.08,24),dk,0,L+R*.9+.08,0,r);
+ const eye=mesh(new THREE.TorusGeometry(.16,.045,10,28),M(0xaeb6bf,{metalness:.85,roughness:.3}),0,L+R*.9+.28,0,r);eye.rotation.x=Math.PI/2;
+ /* placa de identificación arriba, entre dos nervios */
+ const lp=new THREE.Mesh(new THREE.PlaneGeometry(.55,1.25),M(0xffffff,{map:T86().domeLab,roughness:.55}));lp.rotation.y=-Math.PI/2;lp.position.set(-(R+.03),L*.55,0);r.add(lp);
+ /* flecha de alineación en la pestaña */
+ const ar=mesh(box(.04,.1,.18),M(0xf2b900,{roughness:.5}),-(R+.135),.08,0,r);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return g}
+/* ---------- botella: abrazadera tipo V con palanca ---------- */
+function mRing(){const g=G(),mt=M(0xb8c0c8,{map:TX.metal,metalness:.88,roughness:.28}),dk=M(0x2a2f36,{roughness:.5}),lv=M(0xf28c1b,{roughness:.45});
+ const band=new THREE.TorusGeometry(RD+.18,.085,10,Q==='baja'?48:110);const b=mesh(band,mt,0,0,0,g);b.rotation.y=Math.PI/2;b.scale.set(1,1,1.6);
+ [-1,1].forEach(k=>{const e=mesh(new THREE.TorusGeometry(RD+.2,.025,6,Q==='baja'?48:110),mt,k*.11,0,0,g);e.rotation.y=Math.PI/2});
+ /* cierre arriba: dos orejas, perno en T, tuerca y palanca naranja */
+ const t=G();t.position.set(0,RD+.28,0);g.add(t);
+ [-1,1].forEach(k=>{mesh(box(.26,.22,.1),mt,0,-.02,k*.2,t)});mesh(cyl(.035,.035,.62,14),mt,0,.04,0,t).rotation.x=Math.PI/2;
+ mesh(cyl(.075,.075,.08,6),mt,0,.04,.34,t).rotation.x=Math.PI/2;
+ const lev=G();lev.position.set(0,.1,-.2);t.add(lev);mesh(box(.16,.07,.52),lv,0,.04,.22,lev);mesh(cyl(.06,.06,.18,16),lv,0,.04,.48,lev).rotation.z=Math.PI/2;lev.rotation.x=-.12;
+ g.userData.mt=mt;g.userData.lev=lev;g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+/* ---------- botella: base con puertos, válvula, tierra y soportes con goma ---------- */
+function mBaseD(){const g=G(),pl=M(0x2a2f36,{roughness:.55,map:T86().plast}),dk=M(0x1b1e22,{roughness:.6}),rb=M(0x0f1012,{roughness:.95,side:THREE.DoubleSide}),br=M(0xb8913a,{metalness:.8,roughness:.35}),V2=(x,y)=>new THREE.Vector2(x,y),R=RD;
+ const bg=G();bg.rotation.z=-Math.PI/2;bg.position.set(-8.45,PY,DZ);g.add(bg);
+ mesh(new THREE.LatheGeometry([V2(.001,0),V2(R-.08,0),V2(R,.06),V2(R,.55),V2(R+.13,.57),V2(R+.13,.7),V2(R-.04,.7)],Q==='baja'?40:72),pl,0,0,0,bg);
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2,c=Math.cos(a),s=Math.sin(a),b=mesh(box(.05,.42,.06),pl,c*(R+.02),.32,s*(R+.02),bg);b.rotation.y=-a}
+ mesh(new THREE.TorusGeometry(RD+.02,.035,10,96),M(0xf28c1b,{roughness:.5}),XR,PY,DZ,g).rotation.y=Math.PI/2;
+ /* puertos de los cables: boca, tuerca hexagonal con estrías y goma */
+ [ZA,ZBc].forEach(z=>{mesh(cyl(.36,.4,.3,32),pl,-8.6,PY,z,g).rotation.z=Math.PI/2;const nt=mesh(cyl(.46,.46,.14,6),dk,-8.79,PY,z,g);nt.rotation.z=Math.PI/2;
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;mesh(box(.15,.025,.04),dk,-8.79,PY+Math.cos(a)*.44,z+Math.sin(a)*.44,g).rotation.x=a}
+  const gm=mesh(new THREE.TorusGeometry(CR()+.05,.05,10,32),rb,-8.87,PY,z,g);gm.rotation.y=Math.PI/2});
+ /* puertos chicos con tapones ciegos rojos y negros */
+ [[.5,.35,0xc0392b],[.5,-.35,0x1b1e22],[-.5,0,0xc0392b],[-.35,.6,0x1b1e22]].forEach(([y,z,c])=>{mesh(cyl(RD*.15,RD*.15,.14,24),pl,-8.52,PY+y*RD,DZ+z*RD,g).rotation.z=Math.PI/2;
+  const cp=mesh(new THREE.SphereGeometry(RD*.13,20,10,0,Math.PI*2,0,Math.PI/2),M(c,{roughness:.55}),-8.59,PY+y*RD,DZ+z*RD,g);cp.rotation.z=Math.PI/2});
+ /* válvula de prueba de presión y borne de tierra */
+ {const y=PY-.55*RD,z=DZ-.55*RD;mesh(cyl(.09,.09,.16,16),br,-8.53,y,z,g).rotation.z=Math.PI/2;mesh(cyl(.07,.07,.08,16),M(0x111111),-8.63,y,z,g).rotation.z=Math.PI/2}
+ {const y=PY+.05,z=DZ+.75*RD;mesh(cyl(.08,.08,.1,6),br,-8.52,y,z,g).rotation.z=Math.PI/2;mesh(cyl(.03,.03,.2,10),br,-8.6,y,z,g).rotation.z=Math.PI/2}
+ /* soportes en forma de cuna con almohadilla de goma */
+ const cradle=x=>{mesh(box(.5,.3,RD*1.5),dk,x,.15,DZ,g);const sd=mesh(new THREE.CylinderGeometry(RD+.08,RD+.08,.5,48,1,true,Math.PI*1.12,Math.PI*.76),rb,x,PY,DZ,g);sd.rotation.z=Math.PI/2;
+  const zz=RD*.75,hh=PY-Math.sqrt((RD+.08)**2-zz*zz);[-1,1].forEach(k=>mesh(box(.5,hh,.16),dk,x,hh/2,DZ+k*zz,g))};
+ cradle(XR+.4);cradle(XE-.6);cradle(-8.1);
+ g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});
+ mTray(g);return g}
+
+/* ---------- detalles de herramientas (envolviendo los modelos de antes, sin cambiar cómo se usan) ---------- */
+function D86rub(){return M(0x111214,{roughness:.95})}function D86chr(){return M(0xd5dade,{metalness:.9,roughness:.22})}
+function d86Feet(g,w,d,y=0,r=.07){const m=D86rub();[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(cyl(r,r*.85,.04,16),m,a*(w/2-r*1.6),y+.02,b*(d/2-r*1.6),g))}
+function d86Slots(g,n,x0,x1,y,z,axis,len,mat){for(let i=0;i<n;i++){const t=n>1?i/(n-1):.5,x=x0+(x1-x0)*t;axis==='z'?mesh(box(.04,.012+len*0,len),mat,x,y,z,g):mesh(box(len,.012,.04),mat,x,y,z,g)}}
+function mSplicer(){const g=RBscope(3,3,()=>mSplicer0()),u=g.userData,dk=M(0x0b0c0e,{roughness:.8}),ch=D86chr(),rb=D86rub();PARENT=null;
+ const W=2.4,D=2.6;d86Feet(g,W,D,-.04,.1);
+ /* rejillas laterales y panel de conectores (DC, USB con tapita de goma) */
+ [-1,1].forEach(k=>{for(let i=0;i<7;i++)mesh(box(.02,.05,.34),dk,k*((W-.3)/2+.005),.42+i*.065,-.55,g)});
+ mesh(box(.03,.22,.5),M(0x1d2024,{roughness:.6}),(W-.3)/2+.01,.62,.45,g);mesh(cyl(.045,.045,.03,16),ch,(W-.3)/2+.03,.66,.33,g).rotation.z=Math.PI/2;
+ mesh(box(.02,.05,.12),dk,(W-.3)/2+.025,.66,.5,g);mesh(box(.03,.12,.2),rb,(W-.3)/2+.03,.58,.55,g);
+ /* argollas para la correa en las esquinas de adelante */
+ [-1,1].forEach(k=>{const a=mesh(new THREE.TorusGeometry(.09,.022,8,20),ch,k*(W/2+.03),.95,D/2-.17,g);a.rotation.y=Math.PI/2});
+ /* tornillos en los esquineros */
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(cyl(.035,.035,.02,10),ch,a*(W/2-.17),1.06,b*(D/2-.17),g));
+ /* vidrio de la pantalla con reflejo y marco */
+ if(u.mon){const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.32,.76),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.04,metalness:.2,envMapIntensity:2.2,depthWrite:false}));gl.position.set(0,.44,.097);u.mon.add(gl);
+  mesh(cyl(.06,.06,.6,16),M(0x1d2024,{roughness:.5}),0,.0,.04,u.mon).rotation.z=Math.PI/2}
+ /* tornillos de los electrodos */
+ [-1,1].forEach(k=>mesh(cyl(.03,.03,.02,10),ch,.1,1.565,SPZF+k*.44,g));
+ return g}
+function mSplicerAuto(){const g=RBscope(3,3,()=>mSplicerAuto0());PARENT=null;d86Feet(g,2.4,2.6,-.02,.1);return g}
+function mCleaver3(){const g=RBscope(3,2.5,()=>mCleaver30()),ch=D86chr();PARENT=null;d86Feet(g,.8,.8,-.02,.05);
+ /* almohadillas de goma de la tapa y del yunque, resorte y tornillo de ajuste de la cuchilla */
+ mesh(box(.3,.02,.1),D86rub(),-.2,.47,.2,g);mesh(cyl(.03,.03,.1,10),ch,.34,.25,.32,g).rotation.z=Math.PI/2;
+ const sp=mesh(new THREE.TorusGeometry(.035,.008,6,14),ch,.3,.38,-.36,g);sp.rotation.x=Math.PI/2;return g}
+function mStripper3(){const g=RBscope(3,3,()=>mStripper30()),u=g.userData;PARENT=null;
+ /* estrías de agarre en los mangos amarillos */
+ (u.h||[]).forEach((h,i)=>{const k=i?-1:1;for(let j=0;j<6;j++){const r=mesh(box(.03,.13,.19),M(0xd9ab00,{roughness:.5}),.55+j*.13,k*.025,-k*.16+.0,h);r.rotation.y=k*.1}});return g}
+function mOPM(o=R){const g=RBscope(3,3,()=>mOPM0(o)),or=M(0xe96f25,{roughness:.8,map:TX.noise}),ch=D86chr();PARENT=null;
+ /* nervios de goma en los costados largos, ojal para la correa y patas */
+ [-1,1].forEach(k=>{for(let i=0;i<9;i++)mesh(box(.07,.18,.03),or,-.56+i*.14,.14,k*.5,g)});
+ const lp=mesh(new THREE.TorusGeometry(.07,.02,8,18),ch,.86,.14,.3,g);lp.rotation.x=Math.PI/2;d86Feet(g,1.5,.9,-.02,.05);return g}
+function mCase(){const g=RBscope(3,3,()=>mCase0()),o=M(0xf26b21,{roughness:.55,map:TX.noise}),bk=M(0x1d2024,{roughness:.6});PARENT=null;
+ /* manija de adelante (rebatida), esquineros y patas */
+ [-1,1].forEach(k=>mesh(box(.14,.2,.14),bk,k*.62,CSH-.28,CSD/2+.08,g));
+ const hd=mesh(cyl(.07,.07,1.1,16),bk,0,CSH-.5,CSD/2+.15,g);hd.rotation.z=Math.PI/2;[-1,1].forEach(k=>mesh(box(.09,.26,.08),bk,k*.55,CSH-.38,CSD/2+.13,g));
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(box(.3,.3,.3),bk,a*(CSW/2-.08),.15,b*(CSD/2-.08),g));
+ return g}
+function mRouter(){const g=RBscope(2,2,()=>mRouter0()),dk=M(0x2a2d30,{roughness:.8});PARENT=null;
+ /* rejilla de ventilación arriba (en tresbolillo) */
+ for(let r=0;r<7;r++)for(let c=0;c<8;c++){const x=-(RTW/2-.45)+c*((RTW-.9)/7)+(r%2?.08:0),z=.4+r*.11;if(z>RTD/2-.15)continue;mesh(box(.16,.006,.035),dk,x,.519,z,g)}
+ return g}
+function mRoseta(){return RBscope(2,2,()=>mRoseta0())}
+
+/* ---------- el taller alrededor de la mesa: piso, patas, pared con panel perforado, estante y ventana ---------- */
+(()=>{if(Q==='baja')return;const RM=G();RM.name='taller';scene.add(RM);PARENT=RM;const Y0=-13;
+ const conc=ctex(512,512,(g,w,h)=>{g.fillStyle='#8d9196';g.fillRect(0,0,w,h);for(let i=0;i<14000;i++){const v=120+rnd()*60|0;g.fillStyle=`rgba(${v},${v},${v+4},.35)`;g.fillRect(rnd()*w,rnd()*h,2,2)}g.strokeStyle='rgba(40,40,45,.35)';g.lineWidth=2;for(let x=0;x<=w;x+=128){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();g.beginPath();g.moveTo(0,x);g.lineTo(w,x);g.stroke()}},6,6);
+ const wall=ctex(512,512,(g,w,h)=>{g.fillStyle='#d9d2c5';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=195+rnd()*40|0;g.fillStyle=`rgba(${v},${v-6},${v-16},.35)`;g.fillRect(rnd()*w,rnd()*h,2,2)}},4,2);
+ const peg=ctex(1024,512,(g,w,h)=>{g.fillStyle='#b98d58';g.fillRect(0,0,w,h);g.fillStyle='rgba(60,40,20,.55)';for(let y=16;y<h;y+=32)for(let x=16;x<w;x+=32){g.beginPath();g.arc(x,y,4,0,7);g.fill()}
+  /* siluetas de herramientas colgadas */
+  const sil=(f)=>{g.save();g.fillStyle='rgba(30,30,34,.9)';f();g.restore()};
+  sil(()=>{g.fillRect(90,120,22,150);g.fillRect(70,100,62,30)});sil(()=>{g.translate(230,110);g.rotate(.15);g.fillRect(0,0,18,170);g.fillRect(-14,-10,46,26)});
+  [['#f6c400',360],['#d9412b',430],['#2f6fd6',500]].forEach(([c,x])=>{g.fillStyle=c;g.fillRect(x,180,22,110);g.fillRect(x+30,180,22,110);g.fillStyle='#333';g.fillRect(x+6,110,40,74)});
+  g.strokeStyle='#1d2024';g.lineWidth=14;[[700,170,60],[860,190,72]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.strokeStyle='#f6c400'});
+  g.fillStyle='#e9e4da';g.fillRect(620,330,330,140);g.fillStyle='#1d2024';g.font='bold 30px sans-serif';g.fillText('ORDEN Y LIMPIEZA',640,380);g.font='22px sans-serif';g.fillText('Cada herramienta en su lugar',640,420);g.fillText('Fibra cortada → al descarte',640,452)});
+ const mat=(m,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:0xffffff,map:m,roughness:.9,envMapIntensity:.4},o));
+ const pl=(w,h,m,x,y,z,ry=0,rx=0)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);p.position.set(x,y,z);p.rotation.set(rx,ry,0);RM.add(p);return p};
+ pl(120,120,mat(conc),0,Y0,0,0,-Math.PI/2);
+ pl(120,60,mat(wall),0,Y0+30,-26);pl(120,60,mat(wall),-34,Y0+30,0,Math.PI/2);pl(120,60,mat(wall),34,Y0+30,0,-Math.PI/2);
+ /* zócalo */
+ [[0,-25.9,0],[-33.9,0,Math.PI/2],[33.9,0,-Math.PI/2]].forEach(([x,z,ry])=>{const b=pl(120,1.2,new THREE.MeshStandardMaterial({color:0x4a4f55,roughness:.7}),x,Y0+.6,z,ry)});
+ /* patas y travesaños de la mesa */
+ const st=new THREE.MeshStandardMaterial({color:0x3b4148,metalness:.6,roughness:.45});
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.9,13,.9),st);l.position.set(a*10.8,Y0/2-.2,b*7.6);RM.add(l)});
+ [-1,1].forEach(b=>{const t=new THREE.Mesh(new THREE.BoxGeometry(21.6,.7,.5),st);t.position.set(0,-1.1,b*7.6);RM.add(t);const t2=new THREE.Mesh(new THREE.BoxGeometry(21.6,.5,.5),st);t2.position.set(0,Y0+2.5,b*7.6);RM.add(t2)});
+ /* panel perforado con herramientas, estante con carretes y cajas */
+ pl(34,17,mat(peg,{roughness:.8}),0,Y0+22,-25.95);
+ const sh=new THREE.Mesh(new THREE.BoxGeometry(22,.5,3),new THREE.MeshStandardMaterial({color:0x7a5a3a,roughness:.75}));sh.position.set(26-34,Y0+34,-24.4);RM.add(sh);
+ [[0xf6c400,-14],[0x1d2024,-11.4],[0x2fa84f,-8.8],[0xf28c1b,-6.2]].forEach(([c,x])=>{const sp=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,1.1,32),new THREE.MeshStandardMaterial({color:c,roughness:.6}));sp.rotation.x=Math.PI/2;sp.position.set(x,Y0+35.35,-24.4);RM.add(sp);
+  const hb=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,1.16,16),new THREE.MeshStandardMaterial({color:0xe9e4da}));hb.rotation.x=Math.PI/2;hb.position.copy(sp.position);RM.add(hb)});
+ [[0xc8a56f,2.6,1.8,-2.5],[0xb8955f,2,1.4,.2]].forEach(([c,w,h,x])=>{const bx=new THREE.Mesh(new THREE.BoxGeometry(w,h,2.2),new THREE.MeshStandardMaterial({color:c,roughness:.9}));bx.position.set(x,Y0+34.25+h/2,-24.4);RM.add(bx)});
+ /* ventana con luz de día en la pared izquierda */
+ const win=pl(16,11,new THREE.MeshBasicMaterial({color:0xf3f8ff}),-33.95,Y0+24,-6,Math.PI/2);win.material.toneMapped=false;
+ const fr=new THREE.MeshStandardMaterial({color:0xeeeeea,roughness:.5});[[0,5.6,16.6,.5],[0,-5.6,16.6,.5],[0,0,.4,11],[8.1,0,.5,11.4],[-8.1,0,.5,11.4]].forEach(([dz,dy,w,h])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.4,h,w),fr);b.position.set(-33.8,Y0+24+dy,-6+dz);RM.add(b)});
+ RM.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});PARENT=null;G81.room=RM})();
+
+/* ---------- Vitrina 3D: mirar cada equipo de cerca, girarlo y leer para qué sirve ---------- */
+const VIT={i:0,items:[
+ {n:'Fusionadora con mordazas',b:()=>mSplicer(),d:'Empalma por arco eléctrico: alinea los dos vidrios en ranuras en V y los funde entre los electrodos. Atrás tiene el horno para contraer el termo y adelante la pantalla rebatible.'},
+ {n:'Fusionadora automática',b:()=>mSplicerAuto(),d:'Cierra el paravientos y empalma sola. Viene en funda de cuero con manija y tiene botonera a los dos lados.'},
+ {n:'Cleaver (cortadora)',b:()=>mCleaver3(),d:'Raya y quiebra el vidrio a 90° con una cuchilla circular. Un buen corte deja la cara plana y la pérdida del empalme baja.'},
+ {n:'Peladora de 3 agujeros',b:()=>mStripper3(),d:'Cada agujero pela una capa: la cubierta de 2–3 mm, el buffer de 900 µm y el acrilato de 250 µm sin tocar el vidrio de 125 µm.'},
+ {n:'Medidor de potencia (OPM)',b:()=>mOPM({}),d:'Mide en dBm la luz que llega por la fibra en 1310, 1490 y 1550 nm. Con REF guarda una referencia para medir pérdidas en dB.'},
+ {n:'Router ONT',b:()=>mRouter(),d:'El equipo del cliente: recibe la luz por el puerto PON verde y entrega Internet por los LAN y el Wi‑Fi. Las luces muestran si hay señal (LOS en rojo = sin luz).'},
+ {n:'Minidomo de empalme',b:()=>{const g=G(),d=mDome(),r=mRing();r.position.set(.05,0,0);g.add(d,r);return g},d:'Cierre estanco para empalmes en cámara o poste: cúpula con nervios, abrazadera en V con palanca y junta tórica. Adentro van las bandejas.'}]};
+function openVit(){let el=$('#vit');if(!el){el=document.createElement('div');el.id='vit';el.innerHTML=`<canvas id="vitc"></canvas><div class="vitp"><div class="vith"><button class="vitb" data-d="-1" aria-label="Anterior">◀</button><div><b id="vitn"></b><span id="vitk"></span></div><button class="vitb" data-d="1" aria-label="Siguiente">▶</button></div><p id="vitd"></p><button class="big vitx">Cerrar vitrina</button></div><p class="vith2">Arrastrá para girar · rueda o pellizco para acercar</p>`;document.body.appendChild(el);
+  el.querySelectorAll('.vitb').forEach(b=>b.onclick=()=>vitShow(VIT.i+ +b.dataset.d));el.querySelector('.vitx').onclick=closeVit}
+ el.hidden=false;$('#title').hidden=true;const c=$('#vitc');
+ const r=VIT.ren=new THREE.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ r.setPixelRatio(Math.min(2,devicePixelRatio||1));const s=VIT.sc=new THREE.Scene();s.background=new THREE.Color(dark?0x0f1b28:0xe6ecf1);
+ {const cv2=document.createElement('canvas');cv2.width=512;cv2.height=256;const g=cv2.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#ffffff');gr.addColorStop(.5,'#b9c8d4');gr.addColorStop(1,'#4a3f36');g.fillStyle=gr;g.fillRect(0,0,512,256);g.fillStyle='#fff';g.fillRect(60,40,90,50);g.fillRect(300,30,140,40);
+  const t=new THREE.CanvasTexture(cv2);t.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromEquirectangular(t).texture;pm.dispose();t.dispose()}
+ s.add(new THREE.HemisphereLight(0xffffff,0x3a3020,.5));const k=new THREE.DirectionalLight(0xfff4e6,.9);k.position.set(4,8,5);k.castShadow=true;k.shadow.mapSize.set(1024,1024);Object.assign(k.shadow.camera,{left:-4,right:4,top:4,bottom:-4});k.shadow.bias=-.0005;s.add(k);
+ const f=new THREE.DirectionalLight(0xc9defa,.35);f.position.set(-5,3,-4);s.add(f);
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.8,.3,64),new THREE.MeshStandardMaterial({color:dark?0x24364a:0xf4f6f8,roughness:.35}));ped.position.y=-.15;ped.receiveShadow=true;s.add(ped);
+ VIT.cam=new THREE.PerspectiveCamera(35,1,.05,100);VIT.yaw=.6;VIT.pit=.42;VIT.dist=7;VIT.idle=0;
+ const P=new Map();let pd=0;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});VIT.idle=performance.now()};
+ c.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===2){const [a,b]=[...P.values()],d0=Math.hypot(a.x-b.x,a.y-b.y);P.set(e.pointerId,{x:e.clientX,y:e.clientY});const [a2,b2]=[...P.values()],d1=Math.hypot(a2.x-b2.x,a2.y-b2.y);VIT.dist=Math.max(2.5,Math.min(14,VIT.dist*d0/(d1||d0)));return}
+  VIT.yaw-=(e.clientX-p.x)*.008;VIT.pit=Math.max(-.1,Math.min(1.4,VIT.pit+(e.clientY-p.y)*.006));P.set(e.pointerId,{x:e.clientX,y:e.clientY});VIT.idle=performance.now()};
+ c.onpointerup=c.onpointercancel=e=>P.delete(e.pointerId);c.onwheel=e=>{e.preventDefault();VIT.dist=Math.max(2.5,Math.min(14,VIT.dist*(1+Math.sign(e.deltaY)*.1)))};
+ vitShow(VIT.i);const loopV=()=>{if(!VIT.ren)return;VIT.raf=requestAnimationFrame(loopV);const w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r.getPixelRatio())){r.setSize(w,h,false);VIT.cam.aspect=w/h;const pnl=$('#vit .vitp'),ph=pnl?pnl.offsetHeight+24:0;VIT.cam.setViewOffset(w,h,0,Math.min(h*.3,ph*.5),w,h);VIT.cam.updateProjectionMatrix()}
+  if(performance.now()-VIT.idle>2500)VIT.yaw+=.004;const cm=VIT.cam,D=VIT.dist;cm.position.set(Math.sin(VIT.yaw)*Math.cos(VIT.pit)*D,(VIT.cy||.6)+Math.sin(VIT.pit)*D,Math.cos(VIT.yaw)*Math.cos(VIT.pit)*D);cm.lookAt(0,VIT.cy||.6,0);r.render(s,cm)};loopV()}
+function vitShow(i){const L=VIT.items.length;VIT.i=(i+L)%L;const it=VIT.items[VIT.i],s=VIT.sc;if(VIT.obj){s.remove(VIT.obj);VIT.obj.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+ let g;const pp=PARENT;try{PARENT=null;g=it.b()}catch(e){console.warn(e);g=G()}finally{PARENT=pp}
+ if(g.parent)g.parent.remove(g);const w=G();w.add(g);const b=new THREE.Box3().setFromObject(g),sz=b.getSize(V()),c=b.getCenter(V()),k=3.2/Math.max(sz.x,sz.y,sz.z);
+ g.position.sub(c);g.position.y+=sz.y/2;w.scale.setScalar(k);w.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});s.add(w);VIT.obj=w;VIT.dist=7.5;VIT.cy=sz.y*k/2;
+ $('#vitn').textContent=it.n;$('#vitk').textContent=`${VIT.i+1} de ${L}`;$('#vitd').textContent=it.d}
+function closeVit(){cancelAnimationFrame(VIT.raf);try{VIT.sc.traverse(o=>{if(o.geometry)o.geometry.dispose()});VIT.ren.dispose();VIT.ren.forceContextLoss()}catch(e){}VIT.ren=null;VIT.obj=null;$('#vit').hidden=true;$('#title').hidden=false}
+(()=>{const tb=$('#title .tbox');if(!tb)return;const aj=[...tb.querySelectorAll('button')].find(b=>/Ajustes/.test(b.textContent));const b=document.createElement('button');b.className='vitm';b.innerHTML='🔍 Vitrina 3D de herramientas';b.onclick=openVit;(aj||tb.lastElementChild).before(b)})();
 
 applyQ();loop();
 </script></body></html>
