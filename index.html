@@ -457,8 +457,17 @@ const $=s=>document.querySelector(s),dark=matchMedia('(prefers-color-scheme:dark
 const DZ=-4,ZA=DZ+.6,ZBc=DZ-.6,XR=-7.7;let PY=2.2,RD=2,XE=-1.7,PARENT=null;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let Q=(()=>{try{return localStorage.getItem('taller_calidad')}catch(e){return null}})();const autoQ=()=>{const dm=navigator.deviceMemory||4,hc=navigator.hardwareConcurrency||4,mob=/Android|Mobile/i.test(navigator.userAgent);if(dm<=2||hc<=2)return 'baja';if(IOS||mob||dm<=4||hc<=4)return 'media';return 'alta'};if(!['alta','media','baja'].includes(Q))Q=autoQ();
+/*C81a*/
+/* V81: flujo de color lineal: los colores se siguen escribiendo en sRGB (como siempre) pero la luz se calcula en lineal
+   y la imagen sale con tone mapping filmico. Las texturas dibujadas se marcan como sRGB. */
+{const C=THREE.Color.prototype,sh=C.setHex,ss=C.setStyle,gh=C.getHex;let inS=0;
+ C.setHex=function(h){sh.call(this,h);if(!inS)this.convertSRGBToLinear();return this};
+ C.setStyle=function(t){inS++;try{ss.call(this,t)}finally{inS--}if(!inS)this.convertSRGBToLinear();return this};
+ C.getHex=function(){const r=this.r,g=this.g,b=this.b;this.convertLinearToSRGB();const h=gh.call(this);this.r=r;this.g=g;this.b=b;return h};
+ const CT=THREE.CanvasTexture;THREE.CanvasTexture=function(...a){const t=new CT(...a);t.encoding=THREE.sRGBEncoding;return t};THREE.CanvasTexture.prototype=CT.prototype}
 const cv=$('#cv'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:Q!=='baja',powerPreference:'high-performance'});
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,150);
 scene.background=new THREE.Color(dark?0x0b1622:0xdfeaf1);
 scene.add(new THREE.HemisphereLight(0xffffff,0x3a3020,.55));
@@ -2804,7 +2813,14 @@ function theoClose(){$('#theo').hidden=true;ptrReset()}
 function invClose(){$('#invp').hidden=true;ptrReset()}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;['#theo','#invp','#tipp'].forEach(k=>{const o=$(k);if(o&&!o.hidden)o.hidden=true});ptrReset()});
 /* ===== novedades: lo que se agregó en cada versión ===== */
-const VER=80,NEWS=[
+const VER=81,NEWS=[
+ {v:81,t:'Gráficos, HUD e interacción',items:[
+  ['🎨','Luz más real','La escena ahora calcula la luz como una cámara de verdad: los colores se ven más naturales, el cartón, la madera y el plástico tienen más volumen y los brillos no se queman.'],
+  ['💡','Tres luces','Una luz principal cálida con sombra, un relleno frío del lado opuesto y un contraluz suave. En calidad alta las sombras son más nítidas.'],
+  ['🌅','Fondo con profundidad','El fondo es un degradado que acompaña el tema claro, el oscuro y la guardia nocturna, con una viñeta suave en los bordes.'],
+  ['🧭','HUD nuevo','Paneles translúcidos con desenfoque, barra de progreso con brillo y el título de cada paso entra con una animación corta.'],
+  ['🖱️','Resaltado al apuntar','Con mouse, al pasar sobre algo que se puede tocar aparece un marco celeste y el cursor cambia.'],
+  ['👆','Respuesta al tocar','Cada toque deja una onda en la pantalla (celeste si tocaste algo útil) y en Android vibra cortito cuando acertás.']]},
  {v:80,t:'Desembalaje en 3D',items:[
   ['📦','Caja real en la mesa','El minidomo, la caja NAP y la roseta llegan en una caja de cartón del tamaño del equipo, que cae sobre la mesa. Todo se hace en 3D y en tiempo real.'],
   ['✂️','Cinta y solapas','Arrastrás el cúter a lo largo de la cinta para cortarla, abrís las solapas largas y después las cortas, y sacás la bolsa transparente: la caja se desarma y queda el equipo en su lugar.'],
@@ -3342,7 +3358,38 @@ function rtBoot(done){const ok=!R.broken&&(R.pw??-20)>=-27,sp=TSKIP?.25:1;R.rtRx
 function rtPanel(next){const ok=!R.broken&&(R.pw??-20)>=-27,rx=R.rtRx??R.pw,led=(t,c,on,bl)=>`<g><circle r="9" fill="${on?c:'#c9ced2'}" ${bl?'class="rtbl"':''} stroke="#9aa0a5"/><text y="24" text-anchor="middle" font-size="10" fill="#5b636b">${t}</text></g>`;
  const L=[['POWER','#3ccf6a',1],['PON','#3ccf6a',ok],['LOS','#ff3b3b',!ok,!ok],['LAN','#3ccf6a',0],['2.4G','#3ccf6a',1],['5G','#3ccf6a',1]];R.ont=ok?`registrado · Rx ${rx} dBm`:'sin registrar (LOS)';
  $('#pt').textContent='Router · luces y potencia';
- $('#pb').innerHTML=`<style>.rtbl{animation:rtb .5s steps(2) infinite}@keyframes rtb{50%{fill:#c9ced2}}</style><svg viewBox="0 0 300 92" style="width:100%"><rect x="6" y="8" width="288" height="76" rx="14" fill="#f4f5f3" stroke="#cfd3d6"/><rect x="2" y="30" width="10" height="44" rx="4" fill="#e3e5e2"/><rect x="288" y="30" width="10" height="44" rx="4" fill="#e3e5e2"/>${L.map(([t,c,on,bl],i)=>`<g transform="translate(${44+i*43},38)">${led(t,c,on,bl)}</g>`).join('')}</svg>`
+ $('#pb').innerHTML=`<style>.rtbl{animation:rtb .5s steps(2) infinite}@keyframes rtb{50%{fill:#c9ced2}}/*C81*/
+:root{--glass:rgba(255,255,255,.80);--gline:rgba(255,255,255,.75);--sh1:0 1px 2px rgba(10,30,45,.08),0 8px 22px rgba(10,30,45,.13);--sh2:0 2px 6px rgba(10,30,45,.14),0 16px 40px rgba(10,30,45,.2);--ac2:#38bdf8;--ac3:#a78bfa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(13,27,42,.78);--gline:rgba(120,170,210,.22)}}
+:root[data-theme="dark"]{--glass:rgba(13,27,42,.78);--gline:rgba(120,170,210,.22)}
+body{font-family:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.005em}
+.hud,.pbox,#camb button,#mb,#tipb,#phb,#invb,#po,#m2d{background:var(--glass);border-color:var(--gline);box-shadow:var(--sh1)}
+:root:not([data-q="baja"]) .hud,:root:not([data-q="baja"]) .pbox,:root:not([data-q="baja"]) #camb button,:root:not([data-q="baja"]) #mb,:root:not([data-q="baja"]) #tipb,:root:not([data-q="baja"]) #phb{-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.hud{border-radius:18px;overflow:hidden;border-width:1px}
+.hud:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac3));opacity:.9}
+#ti{font-size:17px;letter-spacing:-.01em;line-height:1.25}
+#ti.tin{animation:tin .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{opacity:0;transform:translateY(7px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+#msg.min{animation:min .35s ease-out}
+@keyframes min{from{opacity:0}to{opacity:.85}}
+.hp{height:5px;border-radius:3px;background:rgba(127,127,127,.16)}
+.hp i{background:linear-gradient(90deg,var(--ac),var(--ac2))!important;box-shadow:0 0 10px rgba(56,189,248,.55);border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+button{transition:box-shadow .2s,background-color .2s,border-color .2s,scale .12s,filter .2s}
+button:active:not(:disabled){scale:.96}
+@media (hover:hover){button:hover:not(:disabled){box-shadow:var(--sh2);filter:brightness(1.04)}}
+#act,.big{background:linear-gradient(180deg,#45d6ec,var(--ac));box-shadow:0 4px 14px rgba(14,116,144,.32),inset 0 1px 0 rgba(255,255,255,.45);border-color:transparent}
+.big.alt{background:var(--card);box-shadow:var(--sh1);border-color:var(--line)}
+.tbox{box-shadow:var(--sh2);border-color:var(--gline)}
+#title{background:radial-gradient(ellipse at 50% 30%,rgba(8,24,38,.12),rgba(8,24,38,.62))}
+#camb{gap:8px}#camb button{border-width:1px;border-radius:14px}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 75% 70% at 50% 46%,transparent 60%,rgba(4,14,24,.22) 100%)}
+:root[data-q="baja"] #vig{display:none}
+.tapr{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,255,255,.85);pointer-events:none;z-index:30;animation:tapr .5s ease-out forwards;box-shadow:0 0 12px rgba(56,189,248,.5)}
+.tapr.hit{border-color:var(--ac2);background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%)}
+@keyframes tapr{from{transform:scale(.3);opacity:.95}to{transform:scale(1.25);opacity:0}}
+.okb{filter:drop-shadow(0 4px 10px rgba(16,185,129,.45))}
+@media (prefers-reduced-motion:reduce){#ti.tin,#msg.min,.tapr{animation:none}.tapr{display:none}}
+</style><svg viewBox="0 0 300 92" style="width:100%"><rect x="6" y="8" width="288" height="76" rx="14" fill="#f4f5f3" stroke="#cfd3d6"/><rect x="2" y="30" width="10" height="44" rx="4" fill="#e3e5e2"/><rect x="288" y="30" width="10" height="44" rx="4" fill="#e3e5e2"/>${L.map(([t,c,on,bl],i)=>`<g transform="translate(${44+i*43},38)">${led(t,c,on,bl)}</g>`).join('')}</svg>`
   +`<div class="ot" style="margin-top:8px"><b>${ok?'✅ Router registrado en la OLT':'⚠️ El router no se registró'}</b><p style="margin:4px 0 0">${ok?`<b>PON</b> fija: el router ya habla con la central. <b>LOS</b> apagada: llega luz. La potencia que lee el router es <b>${rx} dBm</b> (el power meter midió ${R.pw} dBm).`:'<b>LOS</b> en rojo: no llega luz suficiente. Revisá el patchcord y la potencia.'}</p></div>`
   +`<p style="margin:8px 0 0;font-size:13px;opacity:.85">PON titilando = está negociando con la OLT · PON fija = registrado · LOS roja = sin luz. Las luces 2.4G y 5G son el Wi-Fi.</p><button class="big rtgo">Seguir: completar la orden de trabajo</button>`;
  $('#pb .rtgo').onclick=()=>{endPan();next()}}
@@ -5297,6 +5344,50 @@ pkSeq=()=>null;
 {const f=toolsOut;toolsOut=function(done){return f(()=>{const use=PK.on()&&['botella','nap','roseta'].includes(MODE)&&!(typeof GUARD!=='undefined'&&GUARD&&GUARD.t0&&!GUARD.fin);if(!use)return done();try{ub3D(done)}catch(e){console.warn('ub3D',e);done()}})}}
 {const f=startGame;startGame=function(){try{if(UB.keep)UB.keep.forEach(o=>o.parent&&o.parent.remove(o));UB.keep=null;if(UB.B&&UB.B.g&&UB.B.g.parent)scene.remove(UB.B.g);if(UB.B&&UB.B.bag&&UB.B.bag.parent)scene.remove(UB.B.bag);['#ubbar','#ublab'].forEach(k=>{const e=$(k);if(e)e.remove()});UB.on=false}catch(e){}return f.apply(this,arguments)}}
 window.UBauto=async()=>{};
+
+/*C81*/
+/* ===== V81: gráficos (fondo degradado, luces, sombras finas, viñeta), HUD nuevo e interacción (resaltado al pasar,
+   onda al tocar, vibración corta al acertar) ===== */
+document.documentElement.dataset.q=Q;
+{const f=applyQ;applyQ=function(){f();document.documentElement.dataset.q=Q;try{G81.light()}catch(e){}}}
+const G81={bg:{},tmp:new THREE.Color()};
+/* fondo: degradado suave a partir del color de fondo de la escena (sirve en claro, oscuro y guardia nocturna) */
+G81.bgTex=c=>{const k=c.getHex();if(G81.bg[k])return G81.bg[k];const cs=document.createElement('canvas');cs.width=4;cs.height=256;const g=cs.getContext('2d'),
+ b=new THREE.Color().setHex(k),lum=b.r*.3+b.g*.59+b.b*.11,mix=(t,c2)=>{const o=G81.tmp.setHex(k).lerp(new THREE.Color().setHex(c2),t);return '#'+o.getHexString()},
+ gr=g.createLinearGradient(0,0,0,256);
+ if(lum>.35){gr.addColorStop(0,mix(.55,0xffffff));gr.addColorStop(.55,mix(.06,0xffffff));gr.addColorStop(1,mix(.28,0x51606e))}
+ else{gr.addColorStop(0,mix(.18,0x2b4a66));gr.addColorStop(.6,'#'+new THREE.Color().setHex(k).getHexString());gr.addColorStop(1,mix(.45,0x000000))}
+ g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(cs);t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;G81.bg[k]=t;return t};
+{const R=ren.render.bind(ren);ren.render=(s,c)=>{const b=s.background;if(b&&b.isColor&&s===scene){s.background=G81.bgTex(b);try{R(s,c)}finally{s.background=b}}else R(s,c)}}
+/* luces: clave cálida con sombra, relleno frío opuesto y contraluz suave; sombras más definidas en calidad alta */
+G81.fill=new THREE.DirectionalLight(0xc9defa,.32);G81.fill.position.set(-9,7,-5);scene.add(G81.fill);
+G81.rim=new THREE.DirectionalLight(0xfff1dc,.18);G81.rim.position.set(-2,9,-14);scene.add(G81.rim);
+dl.color.setHex(0xfff4e6);
+G81.light=()=>{const mob=IOS||/Android|Mobile/i.test(navigator.userAgent),ms=Q==='alta'&&!mob?2048:Q==='baja'?512:1024;
+ if(dl.shadow.mapSize.x!==ms){dl.shadow.mapSize.set(ms,ms);if(dl.shadow.map){dl.shadow.map.dispose();dl.shadow.map=null}}
+ dl.shadow.radius=Q==='alta'?3:2;ren.toneMappingExposure=dark?1.08:1.02;G81.fill.visible=G81.rim.visible=Q!=='baja'};
+G81.light();
+{const v=document.createElement('div');v.id='vig';cv.after(v)}
+/* título del paso: entra con una animación corta cada vez que cambia */
+{const ti=$('#ti'),ms=$('#msg');let last='',lm='';new MutationObserver(()=>{const t=ti.textContent;if(t&&t!==last){last=t;ti.classList.remove('tin');void ti.offsetWidth;ti.classList.add('tin')}}).observe(ti,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(()=>{const t=ms.textContent;if(t&&t!==lm){lm=t;ms.classList.remove('min');void ms.offsetWidth;ms.classList.add('min')}}).observe(ms,{childList:true,characterData:true,subtree:true})}
+/* interacción: al pasar el mouse por algo que se puede tocar aparece un marco de selección y el cursor cambia */
+G81.hov=null;G81.box=null;
+G81.frame=()=>{const m=new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.9,depthTest:false}),gm=new THREE.BufferGeometry(),
+ c=[];for(const sx of[-1,1])for(const sy of[-1,1])for(const sz of[-1,1]){const p=[sx*.5,sy*.5,sz*.5];[[1,0,0],[0,1,0],[0,0,1]].forEach(d=>{c.push(...p,p[0]-sx*d[0]*.22,p[1]-sy*d[1]*.22,p[2]-sz*d[2]*.22)})}
+ gm.setAttribute('position',new THREE.Float32BufferAttribute(c,3));const l=new THREE.LineSegments(gm,m);l.renderOrder=999;l.visible=false;scene.add(l);return l};
+G81.fit=()=>{const o=G81.hov,f=G81.box;if(!o||!f)return;const b=new THREE.Box3().setFromObject(o);if(b.isEmpty()){f.visible=false;return}
+ const s=b.getSize(V()),c=b.getCenter(V()),pad=Math.max(.06,Math.max(s.x,s.y,s.z)*.06);f.position.copy(c);f.scale.set(s.x+pad,s.y+pad,s.z+pad);f.visible=true};
+G81.set=o=>{if(G81.hov===o)return;G81.hov=o;if(!G81.box)G81.box=G81.frame();cv.style.cursor=o?'pointer':'';if(!o){G81.box.visible=false;return}G81.fit()};
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||down||!playing||!taps||!taps.length){if(G81.hov)G81.set(null);return}
+ const t=performance.now();if(t-(G81.lt||0)<45)return;G81.lt=t;let h=null;try{const r=ray(e).intersectObjects(taps,true)[0];if(r)h=rootOf(r.object,taps)}catch(_){}G81.set(h||null)});
+cv.addEventListener('pointerleave',()=>G81.set(null));
+/* al tocar: onda en el punto (celeste si tocaste algo útil) y vibración corta en Android */
+cv.addEventListener('pointerdown',e=>{if(!playing||RM_)return;let hit=false;try{if(taps&&taps.length)hit=!!ray(e).intersectObjects(taps,true)[0]}catch(_){}
+ const d=document.createElement('div');d.className='tapr'+(hit?' hit':'');d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),520);
+ if(hit&&navigator.vibrate)try{navigator.vibrate(12)}catch(_){}},true);
+{let k=0;/* el marco sigue al objeto y late suave */
+ const tick=()=>{requestAnimationFrame(tick);const b=G81.box;if(!b||!b.visible)return;if(!G81.hov||!taps||!taps.includes(G81.hov)||!playing){G81.set(null);return}if(!(++k%8))G81.fit();b.material.opacity=.55+.4*Math.sin(performance.now()/180)};tick()}
 
 applyQ();loop();
 </script></body></html>
