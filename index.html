@@ -583,7 +583,7 @@ function screen(t,title,st,p=0){const g=t.userData.g,w=256,h=160;g.fillStyle='#0
  g.fillStyle='#4ade80';g.font='bold 20px monospace';g.fillText(title,10,28);g.fillStyle='#8fb0c6';g.font='14px monospace';g.fillText(st=='heat'?'T 180°C':'X 0.1°  Y 0.2°',10,146);t.needsUpdate=true}
 
 /* piezas */
-const V=(x,y,z)=>new THREE.Vector3(x,y,z),box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(a,b,h,s=20)=>new THREE.CylinderGeometry(a,b,h,s),cy=cyl(1,1,1,16);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),box=(w,h,d)=>RNDBOX(w,h,d),cyl=(a,b,h,s=20)=>new THREE.CylinderGeometry(a,b,h,CYLSEG(s)),cy=cyl(1,1,1,16);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
 const MET=M(0xffffff,{map:TX.metal,metalness:.85,roughness:.35}),G=()=>new THREE.Group();
 function mesh(g,m,x=0,y=0,z=0,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(p||PARENT||scene).add(o);return o}
@@ -2879,7 +2879,13 @@ function theoClose(){$('#theo').hidden=true;ptrReset()}
 function invClose(){$('#invp').hidden=true;ptrReset()}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;['#theo','#invp','#tipp'].forEach(k=>{const o=$(k);if(o&&!o.hidden)o.hidden=true});ptrReset()});
 /* ===== novedades: lo que se agregó en cada versión ===== */
-const VER=84,NEWS=[
+const VER=85,NEWS=[
+ {v:85,t:'Modelos 3D más finos',items:[
+  ['📐','Cantos redondeados','Todas las cajas del juego (fusionadora, cleaver, OPM, NAP, roseta, valija, camioneta y herramientas) tienen un canto redondeado chico que agarra la luz como el plástico inyectado de verdad.'],
+  ['⭕','Curvas más finas','En calidad alta los cilindros (perillas, conectores, carretes, tubos) tienen más caras y se ven redondos de cerca.'],
+  ['🏷️','Etiquetas sin deformar','Las etiquetas y pantallas de cada equipo se reacomodan solas para que el redondeo no las estire.'],
+  ['🌙','Guardia de noche de verdad','Con la luz nueva la guardia nocturna se veía demasiado clara: ahora apaga el relleno y los reflejos de ambiente, y solo alumbra la linterna.'],
+  ['🐢','Calidad baja intacta','En calidad baja los modelos quedan como antes, para no exigirle de más al celular.']]},
  {v:84,t:'Minijuegos con más vida',items:[
   ['📈','Puntaje en vivo','Mientras jugás un minijuego, arriba ves cuántos puntos vas a sacar: la barra baja con el tiempo, los errores y la técnica.'],
   ['🏅','Medallas','Cada resultado da medalla: bronce desde 400, plata desde 650, oro desde 850 y platino desde 950 puntos.'],
@@ -5420,7 +5426,7 @@ G81.rim=new THREE.DirectionalLight(0xfff1dc,.18);G81.rim.position.set(-2,9,-14);
 dl.color.setHex(0xfff4e6);
 G81.light=()=>{const mob=IOS||/Android|Mobile/i.test(navigator.userAgent),ms=Q==='alta'&&!mob?2048:Q==='baja'?512:1024;
  if(dl.shadow.mapSize.x!==ms){dl.shadow.mapSize.set(ms,ms);if(dl.shadow.map){dl.shadow.map.dispose();dl.shadow.map=null}}
- dl.shadow.radius=Q==='alta'?3:2;ren.toneMappingExposure=dark?1.08:1.02;G81.fill.visible=G81.rim.visible=Q!=='baja'};
+ dl.shadow.radius=Q==='alta'?3:2;ren.toneMappingExposure=dark?1.08:1.02;G81.fill.visible=G81.rim.visible=Q!=='baja'&&!G81.night;if(G81.night)ren.toneMappingExposure=.95};
 G81.light();
 {const v=document.createElement('div');v.id='vig';cv.after(v)}
 /* título del paso: entra con una animación corta cada vez que cambia */
@@ -5636,6 +5642,27 @@ MGX.startCirc=()=>{const pool=MGS.filter(m=>m.k!=='ot').map(m=>m.k);for(let i=po
   el.querySelector('.mgsub').insertAdjacentHTML('afterend',`<div class="mghd"><div><b>⭐ ${got}/${tot}</b><span>estrellas</span></div><div><b>🥇 ${gold}/${MGS.length}</b><span>oros o más</span></div><div><b>🏁 ${bc||'—'}</b><span>récord circuito</span></div></div><button class="mgcirc">🏁 Circuito rápido<small>3 minijuegos al azar seguidos · puntaje total de 3000</small></button>`);
   el.querySelector('.mgcirc').onclick=MGX.startCirc;
   el.querySelectorAll('.mgc').forEach(c=>{const p=b[c.dataset.k]||0;if(!p)return;const s=MGX.stars(p),[,mi]=MGX.medal(p);if(p>=400)c.insertAdjacentHTML('afterbegin',`<span class="mgmd">${mi}</span>`);c.querySelector('em').insertAdjacentHTML('beforebegin',`<span class="mgst">${'<i>★</i>'.repeat(s)}${'★'.repeat(3-s)}</span>`)})}catch(e){console.warn(e)}return r}}
+
+/*C85*/
+/* ===== V85: modelos 3D con cantos redondeados y curvas más finas =====
+   Todas las cajas del juego (herramientas, fusionadora, NAP, roseta, valija, camioneta…) se arman con un canto
+   redondeado chico que agarra la luz como el plástico inyectado de verdad, y los cilindros tienen más caras en calidad alta.
+   Las texturas (etiquetas, pantallas) se reacomodan para que no se deformen. En calidad baja queda todo como antes. */
+function RNDBOX(w,h,d){const mn=Math.min(w,h,d);if(Q==='baja'||!(mn>=.03)||Math.max(w,h,d)>14)return new THREE.BoxGeometry(w,h,d);
+ const r=Math.min(.035,mn*.16),g=new THREE.BoxGeometry(w,h,d,3,3,3),P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,E=[w/2,h/2,d/2],
+  LU=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]],per=P.count/6,p=[0,0,0],q=[0,0,0];
+ const ax=(v,e)=>{const a=Math.abs(v);return a>e*.99?Math.sign(v)*e:a>1e-7?Math.sign(v)*(e-r):0};
+ for(let i=0;i<P.count;i++){p[0]=ax(P.getX(i),E[0]);p[1]=ax(P.getY(i),E[1]);p[2]=ax(P.getZ(i),E[2]);
+  let nx=0,ny=0,nz=0;for(let k=0;k<3;k++){const lim=E[k]-r;q[k]=Math.max(-lim,Math.min(lim,p[k]))}nx=p[0]-q[0];ny=p[1]-q[1];nz=p[2]-q[2];const L=Math.hypot(nx,ny,nz);
+  if(L>1e-7){nx/=L;ny/=L;nz/=L;P.setXYZ(i,q[0]+nx*r,q[1]+ny*r,q[2]+nz*r);N.setXYZ(i,nx,ny,nz)}else P.setXYZ(i,p[0],p[1],p[2]);
+  const f=Math.min(5,Math.floor(i/per)),[lu,lv]=LU[f],m=(t,Lx)=>t<.01?0:t>.99?1:t<.5?r/Lx:1-r/Lx;U.setXY(i,m(U.getX(i),lu),m(U.getY(i),lv))}
+ P.needsUpdate=N.needsUpdate=U.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();return g}
+function CYLSEG(s){return Q==='alta'?Math.min(72,Math.round((s||20)*1.6)):(s||20)}
+
+/* V85: la guardia nocturna vuelve a ser de noche con el flujo de luz nuevo: sin relleno, sin reflejos de ambiente y exposición más baja */
+{const f=guardEnv;guardEnv=function(on){const r=f.apply(this,arguments);try{const n=!!(on&&GUARD&&GUARD.env&&GUARD.env.night);if(n){if(!G81.envN)G81.envN=scene.environment;scene.environment=null;G81.fill.visible=G81.rim.visible=false;ren.toneMappingExposure=.95;G81.night=true}
+ else if(G81.night){scene.environment=G81.envN||scene.environment;G81.night=false;G81.light()}
+ scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}catch(e){}return r}}
 
 applyQ();loop();
 </script></body></html>
